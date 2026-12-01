@@ -1,0 +1,205 @@
+/*
+ * Rôle : design system global (tokens de couleur, typographie, effets).
+ *
+ * Direction artistique « Signal » :
+ *  - fond nuit presque noir, texte blanc cassé chaud ;
+ *  - un seul accent : bleu électrique (+ un cyan pour les dégradés) ;
+ *  - grain très léger, lignes fines, lumière diffuse plutôt que des ombres.
+ *
+ * Les couleurs passent par des variables CSS : le thème clair ne fait
+ * que redéfinir ces variables (classe `.light` sur <html>).
+ */
+@import "tailwindcss";
+
+/* Le variant `dark:` reste disponible si besoin ponctuel. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root,
+.dark {
+  --bg: #07080c;
+  --bg-soft: #0c0e15;
+  --surface: rgb(255 255 255 / 0.025);
+  --surface-strong: rgb(255 255 255 / 0.055);
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.16);
+  --ink: #eeebe3;
+  --ink-muted: #a8a59d;
+  --ink-faint: #706e69;
+  --accent: #5b7cff;
+  --accent-2: #3ee6d0;
+  --accent-ink: #06070b;
+  --glow: rgb(91 124 255 / 0.28);
+  --grain-opacity: 0.045;
+  color-scheme: dark;
+}
+
+.light {
+  --bg: #f3f1ec;
+  --bg-soft: #ebe8e1;
+  --surface: rgb(12 14 22 / 0.025);
+  --surface-strong: rgb(12 14 22 / 0.05);
+  --line: rgb(12 14 22 / 0.09);
+  --line-strong: rgb(12 14 22 / 0.18);
+  --ink: #0c0e14;
+  --ink-muted: #4d4f57;
+  --ink-faint: #85868b;
+  --accent: #2f55f5;
+  --accent-2: #0d9c8c;
+  --accent-ink: #ffffff;
+  --glow: rgb(47 85 245 / 0.16);
+  --grain-opacity: 0.03;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-ink: var(--accent-ink);
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                 */
+/* ------------------------------------------------------------------ */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Grain photographique très léger, fixe, sans impact sur la lisibilité. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Focus clavier visible et cohérent partout. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Utilitaires maison                                                   */
+/* ------------------------------------------------------------------ */
+
+@utility container-page {
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Mot mis en valeur dans les titres : serif italique. */
+@utility serif-em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Texte en dégradé accent → cyan. */
+@utility text-gradient {
+  background: linear-gradient(100deg, var(--accent) 10%, var(--accent-2) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Trame de grille discrète (hero, schémas). */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Carte « verre » : bordure fine + fond translucide. */
+@utility glass {
+  background: color-mix(in oklab, var(--bg-soft) 72%, transparent);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* Animation du flux dans les schémas d'intégration. */
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@utility animate-dash {
+  animation: dash-flow 1.4s linear infinite;
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@utility animate-pulse-soft {
+  animation: pulse-soft 2.6s ease-in-out infinite;
+}
+
+/* ------------------------------------------------------------------ */
+/* Accessibilité : réduction des animations                            */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
