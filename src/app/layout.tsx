@@ -7,7 +7,9 @@ import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { site } from "@/data/site";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { MotionProvider } from "@/components/providers/MotionProvider";
+import { SpotlightTracker } from "@/components/providers/SpotlightTracker";
 import { ThemeScript } from "@/components/providers/ThemeScript";
 import "./globals.css";
 
@@ -82,7 +84,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="fr"
-      className={`dark ${geist.variable} ${geistMono.variable} ${instrument.variable}`}
+      data-theme="light"
+      className={`light ${geist.variable} ${geistMono.variable} ${instrument.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -97,6 +100,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Aller au contenu
         </a>
         <MotionProvider>
+          <ScrollProgress />
+          <SpotlightTracker />
           <Header />
           <main id="contenu" tabIndex={-1} className="outline-none">
             {children}

@@ -7,15 +7,17 @@
  *  - grain très léger, lignes fines, lumière diffuse plutôt que des ombres.
  *
  * Les couleurs passent par des variables CSS : le thème clair ne fait
- * que redéfinir ces variables (classe `.light` sur <html>).
+ * que redéfinir ces variables (attribut data-theme sur <html>, voir
+ * src/lib/themes.ts pour la liste des thèmes).
  */
 @import "tailwindcss";
 
 /* Le variant `dark:` reste disponible si besoin ponctuel. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Valeurs de repli « Nuit » (le thème par défaut est « Clair », voir src/lib/themes.ts). */
 :root,
-.dark {
+[data-theme="dark"] {
   --bg: #07080c;
   --bg-soft: #0c0e15;
   --surface: rgb(255 255 255 / 0.025);
@@ -27,13 +29,14 @@
   --ink-faint: #706e69;
   --accent: #5b7cff;
   --accent-2: #3ee6d0;
+  --accent-3: #a26bff;
   --accent-ink: #06070b;
   --glow: rgb(91 124 255 / 0.28);
   --grain-opacity: 0.045;
   color-scheme: dark;
 }
 
-.light {
+[data-theme="light"] {
   --bg: #f3f1ec;
   --bg-soft: #ebe8e1;
   --surface: rgb(12 14 22 / 0.025);
@@ -45,10 +48,155 @@
   --ink-faint: #85868b;
   --accent: #2f55f5;
   --accent-2: #0d9c8c;
+  --accent-3: #8b4cf0;
   --accent-ink: #ffffff;
   --glow: rgb(47 85 245 / 0.16);
   --grain-opacity: 0.03;
   color-scheme: light;
+}
+
+/* Émeraude : vert profond, accents vert menthe et citron. */
+[data-theme="emerald"] {
+  --bg: #050f0c;
+  --bg-soft: #091712;
+  --surface: rgb(220 255 235 / 0.03);
+  --surface-strong: rgb(220 255 235 / 0.06);
+  --line: rgb(200 255 225 / 0.09);
+  --line-strong: rgb(200 255 225 / 0.17);
+  --ink: #e8f3ec;
+  --ink-muted: #9db3a6;
+  --ink-faint: #64796d;
+  --accent: #2fd18a;
+  --accent-2: #c4f25a;
+  --accent-3: #3fc7d9;
+  --accent-ink: #04110b;
+  --glow: rgb(47 209 138 / 0.24);
+  --grain-opacity: 0.045;
+  color-scheme: dark;
+}
+
+/* Crépuscule : brun nuit, accents orange et ambre. */
+[data-theme="sunset"] {
+  --bg: #100a09;
+  --bg-soft: #18100e;
+  --surface: rgb(255 230 215 / 0.03);
+  --surface-strong: rgb(255 230 215 / 0.06);
+  --line: rgb(255 220 200 / 0.09);
+  --line-strong: rgb(255 220 200 / 0.17);
+  --ink: #f6ece4;
+  --ink-muted: #b9a79b;
+  --ink-faint: #7e6e64;
+  --accent: #ff7a45;
+  --accent-2: #ffc857;
+  --accent-3: #ff4f81;
+  --accent-ink: #160905;
+  --glow: rgb(255 122 69 / 0.24);
+  --grain-opacity: 0.05;
+  color-scheme: dark;
+}
+
+/* Aurore : violet nuit, accents lavande et rose. */
+[data-theme="aurora"] {
+  --bg: #0b0814;
+  --bg-soft: #120e1f;
+  --surface: rgb(235 225 255 / 0.03);
+  --surface-strong: rgb(235 225 255 / 0.06);
+  --line: rgb(225 210 255 / 0.09);
+  --line-strong: rgb(225 210 255 / 0.17);
+  --ink: #efeaf8;
+  --ink-muted: #aaa1bf;
+  --ink-faint: #716a85;
+  --accent: #a679ff;
+  --accent-2: #ff6fcf;
+  --accent-3: #6fa8ff;
+  --accent-ink: #0d0717;
+  --glow: rgb(166 121 255 / 0.28);
+  --grain-opacity: 0.045;
+  color-scheme: dark;
+}
+
+/* Océan : bleu marine, accents ciel et turquoise. */
+[data-theme="ocean"] {
+  --bg: #06101a;
+  --bg-soft: #0a1824;
+  --surface: rgb(215 240 255 / 0.03);
+  --surface-strong: rgb(215 240 255 / 0.06);
+  --line: rgb(200 230 255 / 0.09);
+  --line-strong: rgb(200 230 255 / 0.17);
+  --ink: #e6f1f8;
+  --ink-muted: #9bb0bf;
+  --ink-faint: #627685;
+  --accent: #38bdf8;
+  --accent-2: #5eead4;
+  --accent-3: #818cf8;
+  --accent-ink: #03111b;
+  --glow: rgb(56 189 248 / 0.24);
+  --grain-opacity: 0.045;
+  color-scheme: dark;
+}
+
+/* Sable : papier chaud, accents terre cuite et sarcelle. */
+[data-theme="sand"] {
+  --bg: #f5ede1;
+  --bg-soft: #ede2d3;
+  --surface: rgb(60 35 15 / 0.03);
+  --surface-strong: rgb(60 35 15 / 0.055);
+  --line: rgb(60 35 15 / 0.1);
+  --line-strong: rgb(60 35 15 / 0.2);
+  --ink: #23170e;
+  --ink-muted: #5e4d40;
+  --ink-faint: #8f7e70;
+  --accent: #c2410c;
+  --accent-2: #0f766e;
+  --accent-3: #b45309;
+  --accent-ink: #ffffff;
+  --glow: rgb(194 65 12 / 0.14);
+  --grain-opacity: 0.04;
+  color-scheme: light;
+}
+
+/* Menthe : blanc vert d'eau, accents émeraude et violet. */
+[data-theme="mint"] {
+  --bg: #ecf5f0;
+  --bg-soft: #e1eee7;
+  --surface: rgb(10 40 25 / 0.025);
+  --surface-strong: rgb(10 40 25 / 0.05);
+  --line: rgb(10 40 25 / 0.09);
+  --line-strong: rgb(10 40 25 / 0.18);
+  --ink: #0b1a13;
+  --ink-muted: #45584e;
+  --ink-faint: #7e8f86;
+  --accent: #0d8a5f;
+  --accent-2: #6d4ee8;
+  --accent-3: #0e7490;
+  --accent-ink: #ffffff;
+  --glow: rgb(13 138 95 / 0.15);
+  --grain-opacity: 0.03;
+  color-scheme: light;
+}
+
+/* Couleurs « nature » de l'arbre des compétences (selon le mode).
+   Le vert le plus clair est légèrement teinté par l'accent du thème. */
+.light {
+  --bark: #7a5638;
+  --bark-dark: #4b3322;
+  --bark-light: #a07955;
+  --leaf-1: #2f7d3e;
+  --leaf-2: #4c9a45;
+  --leaf-3: #7bb352;
+  --leaf-4: color-mix(in oklab, #a8cb5e 80%, var(--accent-2));
+  --leaf-shadow: #1f5a2c;
+}
+
+.dark {
+  --bark: #8b6748;
+  --bark-dark: #573c29;
+  --bark-light: #ad8862;
+  --leaf-1: #2e8a4a;
+  --leaf-2: #46a454;
+  --leaf-3: #77c25e;
+  --leaf-4: color-mix(in oklab, #a8d66a 80%, var(--accent-2));
+  --leaf-shadow: #1d4f2e;
 }
 
 @theme inline {
@@ -63,6 +211,7 @@
   --color-ink-faint: var(--ink-faint);
   --color-accent: var(--accent);
   --color-accent-2: var(--accent-2);
+  --color-accent-3: var(--accent-3);
   --color-accent-ink: var(--accent-ink);
 
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
@@ -185,6 +334,202 @@ body::before {
 
 @utility animate-pulse-soft {
   animation: pulse-soft 2.6s ease-in-out infinite;
+}
+
+/* Dégradé animé (mots mis en valeur du Hero et du contact). */
+@keyframes gradient-pan {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@utility text-gradient-animated {
+  background: linear-gradient(
+    100deg,
+    var(--accent) 0%,
+    var(--accent-2) 25%,
+    var(--accent-3) 50%,
+    var(--accent) 75%,
+    var(--accent-2) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-pan 6s linear infinite;
+}
+
+/* Halos « aurora » qui dérivent lentement derrière le Hero. */
+@keyframes aurora-1 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(8%, 12%) scale(1.15);
+  }
+  66% {
+    transform: translate(-6%, 4%) scale(0.92);
+  }
+}
+
+@keyframes aurora-2 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-12%, -8%) scale(1.2);
+  }
+}
+
+@utility animate-aurora-1 {
+  animation: aurora-1 18s ease-in-out infinite;
+}
+
+@utility animate-aurora-2 {
+  animation: aurora-2 22s ease-in-out infinite;
+}
+
+/* Bandeau défilant infini. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+/* Reflet qui balaie le bouton principal au survol. */
+@utility btn-shine {
+  overflow: hidden;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+  &:hover::after {
+    transform: translateX(120%);
+  }
+}
+
+/*
+ * Cartes « spotlight » : un halo suit le curseur (variables --mx / --my
+ * posées par SpotlightTracker). Dans un groupe [data-spotlight-group],
+ * la bordure de toutes les cartes s'illumine près du curseur.
+ */
+[data-spotlight] {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-spotlight]::before,
+[data-spotlight]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+[data-spotlight]::before {
+  z-index: -1;
+  background: radial-gradient(
+    420px circle at var(--mx, -999px) var(--my, -999px),
+    var(--glow),
+    transparent 65%
+  );
+}
+
+[data-spotlight]::after {
+  z-index: 2;
+  padding: 1px;
+  background: radial-gradient(
+    260px circle at var(--mx, -999px) var(--my, -999px),
+    color-mix(in oklab, var(--accent) 85%, transparent),
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+[data-spotlight]:hover::before,
+[data-spotlight]:hover::after,
+[data-spotlight-group]:hover [data-spotlight]::after {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  [data-spotlight]::before,
+  [data-spotlight]::after {
+    display: none;
+  }
+}
+
+/* Arbre : léger balancement du feuillage et feuilles qui tombent. */
+@keyframes tree-sway {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+
+@utility tree-sway {
+  transform-box: view-box;
+  animation: tree-sway 6s ease-in-out infinite;
+}
+
+@keyframes leaf-fall {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-40px, 300px) rotate(160deg);
+  }
+  90% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(30px, 620px) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+@utility leaf-fall {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: leaf-fall 9s ease-in infinite;
+}
+
+/* Changement de thème : le nouveau thème se déploie en cercle
+   depuis le sélecteur (View Transitions API, voir ThemeToggle). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 /* ------------------------------------------------------------------ */

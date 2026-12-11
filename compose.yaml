@@ -1,0 +1,44 @@
+# =============================================================================
+# Rôle : lancer le portfolio en une commande avec Docker Compose.
+#
+# Compose remplace un long `docker build … && docker run …` : il construit
+# l'image à partir du Dockerfile, publie le port, injecte les variables
+# d'environnement et redémarre le conteneur en cas de plantage.
+#
+#   docker compose up --build -d   → construit et démarre en arrière-plan
+#   docker compose logs -f         → affiche les journaux du serveur
+#   docker compose ps              → état du conteneur (healthy / unhealthy)
+#   docker compose down            → arrête et supprime le conteneur
+#
+# Puis ouvrir http://localhost:3000
+# =============================================================================
+
+services:
+  portfolio:
+    # Nom de l'image produite (réutilisable avec `docker run portfolio`).
+    image: portfolio:latest
+    container_name: portfolio
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Inscrite au BUILD dans le site (SEO, Open Graph, sitemap).
+        # À remplacer par le vrai domaine avant une mise en production :
+        #   NEXT_PUBLIC_SITE_URL=https://mon-domaine.dev docker compose up --build
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+
+    # Port de la machine : port du conteneur.
+    ports:
+      - "3000:3000"
+
+    # Secrets du formulaire de contact (RESEND_API_KEY, CONTACT_TO_EMAIL,
+    # CONTACT_FROM_EMAIL), lus au LANCEMENT depuis .env.local.
+    # `required: false` : sans ce fichier, le site démarre quand même et le
+    # formulaire affiche « Envoi bientôt disponible ».
+    env_file:
+      - path: .env.local
+        required: false
+
+    # Relance automatique sauf si on l'arrête soi-même.
+    restart: unless-stopped

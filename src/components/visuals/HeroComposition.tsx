@@ -11,9 +11,17 @@
  * Accessibilité : purement décoratif (aria-hidden) ; l'animation en
  * boucle est coupée si l'utilisateur préfère réduire les animations.
  */
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
 import { Check } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 const steps = [
   { title: "Identité", fields: ["Nom complet", "Téléphone"] },
@@ -38,19 +46,39 @@ export function HeroComposition() {
     return () => window.clearInterval(timer);
   }, [reduceMotion]);
 
+  /* Inclinaison 3D + parallaxe : la composition suit doucement la souris. */
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const springX = useSpring(pointerX, { stiffness: 80, damping: 18 });
+  const springY = useSpring(pointerY, { stiffness: 80, damping: 18 });
+  const rotateY = useTransform(springX, [-0.5, 0.5], [-9, 9]);
+  const rotateX = useTransform(springY, [-0.5, 0.5], [7, -7]);
+
+  useEffect(() => {
+    if (reduceMotion || !window.matchMedia("(hover: hover)").matches) return;
+    const onMove = (event: PointerEvent) => {
+      pointerX.set(event.clientX / window.innerWidth - 0.5);
+      pointerY.set(event.clientY / window.innerHeight - 0.5);
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, [reduceMotion, pointerX, pointerY]);
+
   const current = steps[step];
 
   return (
-    <div aria-hidden className="relative mx-auto aspect-[4/5] w-full max-w-[30rem] select-none">
+    <div aria-hidden className="relative mx-auto aspect-[4/5] w-full max-w-[30rem] select-none [perspective:1200px]">
+      <motion.div style={{ rotateX, rotateY, transformStyle: "preserve-3d" }} className="absolute inset-0">
       {/* Lumière diffuse */}
       <div className="absolute inset-[8%] rounded-full bg-[radial-gradient(closest-side,var(--glow),transparent)] blur-2xl" />
 
       {/* Carte de code */}
+      <ParallaxLayer x={springX} y={springY} depth={-28} className="absolute left-0 top-[6%] w-[64%]">
       <motion.div
         initial={{ opacity: 0, x: -24 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 1, delay: 0.5 }}
-        className="glass absolute left-0 top-[6%] w-[64%] rounded-2xl p-4 font-mono text-[11px] leading-relaxed shadow-[0_30px_60px_-30px_rgb(0_0_0/0.6)] sm:text-xs"
+        className="glass rounded-2xl p-4 font-mono text-[11px] leading-relaxed shadow-[0_30px_60px_-30px_rgb(0_0_0/0.6)] sm:text-xs"
       >
         <div className="mb-3 flex items-center gap-1.5">
           <span className="size-2 rounded-full bg-ink/20" />
@@ -81,6 +109,7 @@ export function HeroComposition() {
         </p>
         <p className="text-accent">{"/>"}</p>
       </motion.div>
+      </ParallaxLayer>
 
       {/* Téléphone */}
       <motion.div
@@ -155,6 +184,7 @@ export function HeroComposition() {
       </motion.div>
 
       {/* Technologies flottantes */}
+      <ParallaxLayer x={springX} y={springY} depth={40} className="pointer-events-none absolute inset-0 z-20">
       {chips.map((chip, i) => (
         <motion.span
           key={chip.label}
@@ -170,6 +200,31 @@ export function HeroComposition() {
           {chip.label}
         </motion.span>
       ))}
+      </ParallaxLayer>
+      </motion.div>
     </div>
+  );
+}
+
+/** Calque qui se décale plus ou moins selon sa « profondeur ». */
+function ParallaxLayer({
+  x,
+  y,
+  depth,
+  className,
+  children,
+}: {
+  x: MotionValue<number>;
+  y: MotionValue<number>;
+  depth: number;
+  className?: string;
+  children: ReactNode;
+}) {
+  const tx = useTransform(x, (v) => v * depth);
+  const ty = useTransform(y, (v) => v * depth);
+  return (
+    <motion.div style={{ x: tx, y: ty }} className={className}>
+      {children}
+    </motion.div>
   );
 }
