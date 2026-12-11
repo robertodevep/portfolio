@@ -1,0 +1,40 @@
+# =============================================================================
+# Rôle : liste des fichiers que Docker NE doit PAS envoyer au build.
+#
+# Lors de `docker build`, tout le dossier est transmis au moteur Docker
+# (le « contexte »). Exclure ces fichiers :
+#   - accélère le build (node_modules et .next pèsent des centaines de Mo) ;
+#   - évite d'écraser les dépendances installées dans l'image par celles
+#     de la machine (compilées pour un autre système) ;
+#   - empêche qu'un secret (.env.local) se retrouve dans une couche de l'image.
+# =============================================================================
+
+# Dépendances et builds locaux : réinstallés / recompilés dans l'image
+node_modules
+.next
+out
+build
+coverage
+*.tsbuildinfo
+next-env.d.ts
+
+# Secrets : jamais dans l'image (fournis au lancement du conteneur)
+.env*
+!.env.example
+
+# Git, éditeurs, système
+.git
+.gitignore
+.vscode
+.idea
+.DS_Store
+*.log
+
+# Fichiers Docker eux-mêmes : inutiles à l'intérieur de l'image
+Dockerfile
+.dockerignore
+compose.yaml
+
+# Documentation
+README.md
+AGENTS.md

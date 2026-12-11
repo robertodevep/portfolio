@@ -32,3 +32,18 @@ export function Reveal({ children, className, delay = 0, y = 18, as = "div" }: R
     </Component>
   );
 }
+
+/** Petit trait horizontal qui se trace à l'entrée dans l'écran (en-têtes de section). */
+export function GrowLine({ className }: { className?: string }) {
+  return (
+    <motion.span
+      aria-hidden
+      className={className}
+      style={{ originX: 0 }}
+      initial={{ scaleX: 0 }}
+      whileInView={{ scaleX: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 1.1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+    />
+  );
+}

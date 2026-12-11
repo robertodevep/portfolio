@@ -10,6 +10,8 @@ bun run dev        # développement → http://localhost:3000
 bun run build      # build de production (vérifie aussi les types)
 bun run start      # lancer le build de production
 bun run lint       # vérifier le code
+
+docker compose up --build   # ou : lancer la version de production dans Docker (§ 6)
 ```
 
 ---
@@ -97,8 +99,48 @@ TypeScript signale tout champ manquant.
 - **Animations** : Motion avec `reducedMotion="user"` + CSS `prefers-reduced-motion`.
 - **SEO** : métadonnées par page, Open Graph, sitemap, robots, données structurées `Person`.
 - **Performance** : pages statiques (pré-rendues au build), polices `next/font`, illustrations en CSS (aucune image lourde).
+- **Tests** : Jest + Testing Library, un fichier de test par fichier source, rangé dans le dossier `__tests__` voisin.
+
+```bash
+bun run test            # lance tous les tests
+bun run test:watch      # relance les tests à chaque modification
+bun run test:coverage   # rapport de couverture (dossier /coverage)
+```
+
+  Configuration : `jest.config.mjs` (via `next/jest`) et `jest.setup.ts`. Les API absentes du navigateur simulé (IntersectionObserver, matchMedia…) sont fournies par `src/test/browser-mocks.ts`. Aucun e-mail réel n'est envoyé : Gmail et Resend sont simulés dans les tests de la route API.
 
 ## 5. Déploiement
 
 Recommandé : **Vercel** (import du dépôt, définir les variables d'environnement, déployer).
 Toute plateforme Node.js compatible Next.js 16 convient (`bun run build && bun run start`).
+Ou n'importe quel serveur qui exécute Docker (voir ci-dessous).
+
+---
+
+## 6. Docker
+
+Docker emballe le site et tout ce qu'il lui faut pour tourner (Node.js, fichiers compilés) dans une **image**. Cette image se lance ensuite à l'identique sur n'importe quelle machine sous forme de **conteneur**, sans rien installer d'autre que Docker.
+
+```bash
+docker compose up --build -d   # construire l'image et démarrer → http://localhost:3000
+docker compose logs -f         # suivre les journaux
+docker compose ps              # état (healthy = le site répond)
+docker compose down            # arrêter
+```
+
+Pour la production, il faut passer le vrai domaine **au build** :
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://mon-domaine.dev docker compose up --build -d
+```
+
+Les secrets du formulaire (`RESEND_API_KEY`, `CONTACT_*`) sont lus **au lancement** depuis `.env.local`. Ils ne sont jamais copiés dans l'image.
+
+| Fichier | Rôle |
+| --- | --- |
+| `Dockerfile` | Recette de l'image, en 3 étapes : `deps` (installation Bun), `builder` (`bun run build`), `runner` (image finale avec Node.js et le serveur autonome, sous un utilisateur non root, avec un healthcheck). |
+| `.dockerignore` | Fichiers exclus du build : `node_modules`, `.next`, `.git`, `.env*`. Cela rend le build plus rapide et empêche les secrets d'entrer dans l'image. |
+| `compose.yaml` | Lancement en une commande : build, port 3000, variables d'environnement, redémarrage automatique. |
+| `next.config.ts` → `output: "standalone"` | Fait produire à Next.js un serveur minimal (`server.js`) avec seulement les dépendances utiles. L'image finale n'a ainsi pas besoin de `node_modules` complet. |
+
+L'image finale ne contient ni Bun, ni le code source TypeScript, ni les dépendances de développement.

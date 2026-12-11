@@ -1,16 +1,33 @@
 /**
- * Rôle : compétences techniques par catégorie.
+ * Rôle : compétences techniques, présentées comme un arbre qui pousse.
  *
- * Pas de jauge ni de pourcentage : pour chaque compétence, on affiche les
- * projets du portfolio qui l'utilisent réellement (preuve plutôt que note).
+ * Pas de jauge ni de pourcentage : chaque branche porte une catégorie de
+ * compétences, et ses « feuilles » sont les projets du portfolio qui les
+ * utilisent réellement (preuve plutôt que note). Les données sont
+ * calculées ici, côté serveur, puis passées à l'arbre (composant client).
  */
 import { skillGroups } from "@/data/skills";
 import { getProjectsUsingSkill } from "@/lib/projects";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Reveal } from "@/components/ui/Reveal";
-import { pad } from "@/lib/utils";
+import { SkillTree, type TreeGroup } from "@/components/skills/SkillTree";
+
+/* Les racines de l'arbre : le socle commun à tout le reste. */
+const foundations = ["HTML5", "CSS3", "JavaScript", "TypeScript"];
 
 export function Skills() {
+  const groups: TreeGroup[] = skillGroups.map((group) => {
+    const skills = group.skills.map((name) => ({
+      name,
+      projects: getProjectsUsingSkill(name).map((project) => project.name),
+    }));
+    // Projets distincts utilisant au moins une compétence du groupe.
+    const projects = new Map<string, { name: string; slug: string }>();
+    for (const name of group.skills) {
+      for (const project of getProjectsUsingSkill(name)) projects.set(project.slug, { name: project.name, slug: project.slug });
+    }
+    return { id: group.id, title: group.title, description: group.description, skills, projects: [...projects.values()] };
+  });
+
   return (
     <section id="competences" aria-labelledby="skills-title" className="relative border-y border-line bg-bg-soft/60 py-28 md:py-40">
       <div className="container-page">
@@ -20,47 +37,13 @@ export function Skills() {
           eyebrow="Compétences"
           title={
             <>
-              Une boîte à outils <span className="serif-em text-ink-muted">éprouvée en production.</span>
+              Une boîte à outils <span className="serif-em text-ink-muted">qui a grandi en production.</span>
             </>
           }
-          intro="Pas de jauges arbitraires : sous chaque technologie, les projets de ce portfolio où je l'ai utilisée."
+          intro="Faites défiler : l'arbre pousse depuis ses fondations. Chaque branche est un domaine, et ses feuilles sont les projets de ce portfolio où j'ai utilisé ces technologies."
         />
 
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-          {skillGroups.map((group, groupIndex) => (
-            <Reveal key={group.id} delay={groupIndex * 0.06} className="h-full">
-              <article className="flex h-full flex-col rounded-2xl border border-line bg-bg p-6 transition-colors hover:border-line-strong">
-                <header className="mb-6">
-                  <span className="font-mono text-xs text-accent">{pad(groupIndex + 1)}</span>
-                  <h3 className="mt-3 text-xl font-medium tracking-tight text-ink">{group.title}</h3>
-                  <p className="mt-2 text-sm text-ink-muted">{group.description}</p>
-                </header>
-                <ul className="mt-auto divide-y divide-line border-t border-line">
-                  {group.skills.map((skill) => {
-                    const projects = getProjectsUsingSkill(skill);
-                    return (
-                      <li key={skill} className="group flex items-baseline justify-between gap-4 py-3">
-                        <span className="text-[15px] text-ink transition-colors group-hover:text-accent">{skill}</span>
-                        {projects.length > 0 ? (
-                          <span
-                            className="truncate text-right font-mono text-[10px] text-ink-faint"
-                            title={projects.map((p) => p.name).join(", ")}
-                          >
-                            {projects
-                              .slice(0, 2)
-                              .map((p) => p.name)
-                              .join(" · ")}
-                            {projects.length > 2 ? ` +${projects.length - 2}` : ""}
-                          </span>
-                        ) : null}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </article>
-            </Reveal>
-          ))}
-        </div>
+        <SkillTree groups={groups} foundations={foundations} />
       </div>
     </section>
   );

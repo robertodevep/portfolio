@@ -87,15 +87,19 @@ export function About() {
         </div>
       </div>
 
-      <ul className="mt-20 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
+      <ul data-spotlight-group className="mt-20 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-3">
         {principles.map((principle, i) => (
-          <Reveal as="li" key={principle.title} delay={i * 0.06} className="group bg-bg p-7 transition-colors hover:bg-bg-soft md:p-9">
-            <div className="flex items-center justify-between">
-              <principle.icon className="size-5 text-ink-muted transition-colors group-hover:text-accent" aria-hidden />
-              <span className="font-mono text-xs text-ink-faint">{pad(i + 1)}</span>
+          <Reveal as="li" key={principle.title} delay={i * 0.08} className="bg-bg">
+            <div data-spotlight className="group h-full p-7 transition-colors hover:bg-bg-soft md:p-9">
+              <div className="flex items-center justify-between">
+                <span className="grid size-11 place-items-center rounded-xl border border-line bg-surface-strong transition-[transform,border-color,background-color] duration-500 ease-out-expo group-hover:-rotate-6 group-hover:scale-110 group-hover:border-accent/50 group-hover:bg-accent/10">
+                  <principle.icon className="size-5 text-ink-muted transition-colors group-hover:text-accent" aria-hidden />
+                </span>
+                <span className="font-mono text-xs text-ink-faint">{pad(i + 1)}</span>
+              </div>
+              <h3 className="mt-10 text-xl font-medium tracking-tight text-ink">{principle.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-ink-muted">{principle.text}</p>
             </div>
-            <h3 className="mt-10 text-xl font-medium tracking-tight text-ink">{principle.title}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-ink-muted">{principle.text}</p>
           </Reveal>
         ))}
       </ul>

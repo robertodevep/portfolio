@@ -80,7 +80,7 @@ export function Projects({ projects }: { projects: Project[] }) {
         </p>
       </div>
 
-      <motion.ul layout className="grid grid-flow-row-dense gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <motion.ul layout data-spotlight-group className="grid grid-flow-row-dense gap-5 md:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout" initial={false}>
           {visible.map((project) => {
             // Cartes larges : projets pro mis en avant, uniquement sans filtre (grille 3 × 4 parfaite).

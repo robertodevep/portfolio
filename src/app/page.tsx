@@ -13,11 +13,17 @@ import { Libraries } from "@/components/sections/Libraries";
 import { PersonalProjects } from "@/components/sections/PersonalProjects";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
+import { Marquee } from "@/components/ui/Marquee";
+
+const stack = ["React Native", "React", "Angular", "TypeScript", "Expo", "Tailwind CSS", "Zustand", "Figma"] as const;
 
 export default function HomePage() {
   return (
     <>
       <Hero cvHref={getCvHref()} />
+      <div className="mt-20 md:mt-28">
+        <Marquee items={stack} label="Technologies principales" />
+      </div>
       <About />
       <Skills />
       <Experience />

@@ -7,7 +7,8 @@
 import { ArrowUpRight, Mail } from "lucide-react";
 import { site } from "@/data/site";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
-import { Reveal } from "@/components/ui/Reveal";
+import { GrowLine, Reveal } from "@/components/ui/Reveal";
+import { SplitText } from "@/components/ui/SplitText";
 import { ContactForm } from "./ContactForm";
 
 export function Contact() {
@@ -29,15 +30,15 @@ export function Contact() {
           <Reveal>
             <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-ink-faint">
               <span className="text-accent">07</span>
-              <span className="h-px w-8 bg-line-strong" aria-hidden />
+              <GrowLine className="block h-px w-10 bg-gradient-to-r from-accent to-line-strong" />
               Contact
             </p>
           </Reveal>
-          <Reveal delay={0.05}>
-            <h2 id="contact-title" className="mt-8 text-balance text-5xl font-medium leading-[0.98] tracking-[-0.04em] text-ink md:text-6xl xl:text-7xl">
-              Construisons <span className="serif-em text-gradient whitespace-nowrap pr-1">quelque chose</span> d&apos;utile.
-            </h2>
-          </Reveal>
+          <h2 id="contact-title" className="mt-8 text-balance text-5xl font-medium leading-[0.98] tracking-[-0.04em] text-ink md:text-6xl xl:text-7xl">
+            <SplitText delay={0.05} stagger={0.07}>
+              Construisons <span className="serif-em text-gradient-animated">quelque chose</span> d&apos;utile.
+            </SplitText>
+          </h2>
           <Reveal delay={0.1}>
             <p className="mt-8 max-w-md text-pretty text-lg leading-relaxed text-ink-muted">
               Un poste frontend, une application mobile à lancer, une bibliothèque à concevoir ? Je suis ouvert aux
@@ -52,7 +53,7 @@ export function Contact() {
                   <a
                     href={channel.href}
                     {...(channel.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className="group flex items-center gap-4 py-5"
+                    className="group flex items-center gap-4 py-5 transition-[padding] duration-500 ease-out-expo hover:pl-2"
                   >
                     <channel.icon className="size-5 text-ink-muted transition-colors group-hover:text-accent" aria-hidden />
                     <span className="flex-1">
@@ -68,7 +69,7 @@ export function Contact() {
         </div>
 
         <Reveal delay={0.1} className="relative lg:col-span-6 lg:col-start-7">
-          <div className="rounded-3xl border border-line bg-bg-soft p-6 md:p-10">
+          <div data-spotlight className="rounded-3xl border border-line bg-bg-soft p-6 md:p-10">
             <ContactForm />
           </div>
         </Reveal>

@@ -18,13 +18,16 @@ export function ProjectCard({ project, wide = false }: { project: Project; wide?
 
   return (
     <article
+      data-spotlight
       className={cn(
         "group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-bg-soft transition-[border-color,transform] duration-500 ease-out-expo hover:-translate-y-1 hover:border-line-strong",
         wide && "lg:flex-row",
       )}
     >
       <div className={cn("relative aspect-[16/10] overflow-hidden border-b border-line", wide && "lg:aspect-auto lg:w-[55%] lg:border-b-0 lg:border-r")}>
-        <ProjectVisual visual={project.visual} name={project.name} compact={!wide} />
+        <div className="absolute inset-0 transition-transform duration-[900ms] ease-out-expo group-hover:scale-[1.04]">
+          <ProjectVisual visual={project.visual} name={project.name} compact={!wide} />
+        </div>
         <span className="absolute left-4 top-4 flex flex-wrap gap-1.5">
           {project.categories.map((category) => (
             <span key={category} className="glass rounded-full px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-ink-muted">

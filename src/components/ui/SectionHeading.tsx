@@ -6,7 +6,8 @@
  */
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { Reveal } from "./Reveal";
+import { GrowLine, Reveal } from "./Reveal";
+import { SplitText } from "./SplitText";
 
 interface SectionHeadingProps {
   index: string;
@@ -23,21 +24,19 @@ export function SectionHeading({ index, eyebrow, title, intro, className, id }: 
       <Reveal className="md:col-span-3">
         <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-ink-faint">
           <span className="text-accent">{index}</span>
-          <span className="h-px w-8 bg-line-strong" aria-hidden />
+          <GrowLine className="block h-px w-10 bg-gradient-to-r from-accent to-line-strong" />
           {eyebrow}
         </p>
       </Reveal>
       <div className="md:col-span-9">
-        <Reveal delay={0.05}>
-          <h2
-            id={id}
-            className="text-balance text-4xl font-medium leading-[1.02] tracking-[-0.035em] text-ink sm:text-5xl md:text-6xl"
-          >
-            {title}
-          </h2>
-        </Reveal>
+        <h2
+          id={id}
+          className="text-balance text-4xl font-medium leading-[1.02] tracking-[-0.035em] text-ink sm:text-5xl md:text-6xl"
+        >
+          <SplitText delay={0.05}>{title}</SplitText>
+        </h2>
         {intro ? (
-          <Reveal delay={0.12}>
+          <Reveal delay={0.35}>
             <p className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-ink-muted md:text-lg">{intro}</p>
           </Reveal>
         ) : null}

@@ -9,7 +9,7 @@ import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 export function Footer() {
   const socials = [site.social.github, site.social.linkedin].filter((s) => s.href !== null);
   return (
-    <footer className="relative border-t border-line">
+    <footer className="relative overflow-hidden border-t border-line">
       <div className="container-page flex flex-col gap-8 py-12 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="font-serif text-4xl italic tracking-tight text-ink md:text-5xl">{site.name}</p>
@@ -40,7 +40,14 @@ export function Footer() {
           </a>
         </div>
       </div>
-      <div className="container-page flex flex-col gap-2 border-t border-line py-6 font-mono text-[11px] text-ink-faint sm:flex-row sm:justify-between">
+      {/* Signature géante, coupée par le bas de la page. */}
+      <p
+        aria-hidden
+        className="serif-em text-gradient pointer-events-none -mb-[0.22em] select-none text-center text-[clamp(6rem,24vw,22rem)] leading-none opacity-90"
+      >
+        {site.name}
+      </p>
+      <div className="container-page relative flex flex-col gap-2 border-t border-line bg-bg py-6 font-mono text-[11px] text-ink-faint sm:flex-row sm:justify-between">
         <span>Conçu et développé par {site.name} — Next.js · TypeScript · Tailwind CSS · Motion</span>
         <span>Les illustrations de projets sont générées : aucune donnée client n&apos;est exposée.</span>
       </div>

@@ -49,10 +49,10 @@ export function Libraries() {
         </Reveal>
 
         {/* Fiches bibliothèques */}
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div data-spotlight-group className="grid gap-6 lg:grid-cols-2">
           {libraries.map((library, i) => (
             <Reveal key={library.slug} delay={i * 0.08} className="h-full">
-              <article className="group flex h-full flex-col rounded-3xl border border-line bg-bg p-7 transition-colors hover:border-line-strong md:p-10">
+              <article data-spotlight className="group flex h-full flex-col rounded-3xl border border-line bg-bg p-7 transition-colors hover:border-line-strong md:p-10">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <span className="font-mono text-xs uppercase tracking-[0.18em] text-accent">Bibliothèque {i + 1}</span>
                   <VerificationBadge value={library.verification} />

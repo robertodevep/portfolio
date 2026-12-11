@@ -7,10 +7,10 @@
  * conception de bibliothèques, assurance qualité). Le sélecteur met en
  * évidence une nature pour distinguer clairement ces rôles.
  */
-import { motion } from "motion/react";
+import { motion, useScroll, useSpring } from "motion/react";
 import { ArrowUpRight, GraduationCap } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { education, experiences, tracks } from "@/data/experience";
 import type { ExperienceMission } from "@/types";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -35,6 +35,11 @@ const filters: Array<{ id: "all" | Track; label: string }> = [
 
 export function Experience() {
   const [filter, setFilter] = useState<"all" | Track>("all");
+
+  /* La ligne de la timeline se remplit au fil du défilement. */
+  const timelineRef = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: timelineRef, offset: ["start 75%", "end 60%"] });
+  const lineProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 28, restDelta: 0.001 });
 
   return (
     <section id="parcours" aria-labelledby="experience-title" className="container-page py-28 md:py-40">
@@ -76,13 +81,25 @@ export function Experience() {
 
       <div className="grid gap-16 lg:grid-cols-12 lg:gap-10">
         {/* Expériences */}
-        <ol className="relative space-y-16 lg:col-span-8">
-          <span aria-hidden className="absolute bottom-2 left-[7px] top-2 w-px bg-gradient-to-b from-accent via-line-strong to-transparent" />
+        <ol ref={timelineRef} className="relative space-y-16 lg:col-span-8">
+          <span aria-hidden className="absolute bottom-2 left-[7px] top-2 w-px bg-line" />
+          <motion.span
+            aria-hidden
+            style={{ scaleY: lineProgress, originY: 0 }}
+            className="absolute bottom-2 left-[7px] top-2 w-px bg-gradient-to-b from-accent via-accent-2 to-accent shadow-[0_0_12px_var(--accent)]"
+          />
           {experiences.map((experience) => (
             <Reveal as="li" key={experience.id} className="relative pl-10">
-              <span aria-hidden className="absolute left-0 top-1.5 grid size-[15px] place-items-center rounded-full border border-accent bg-bg">
+              <motion.span
+                aria-hidden
+                initial={{ scale: 0 }}
+                whileInView={{ scale: 1 }}
+                viewport={{ once: true, margin: "0px 0px -25% 0px" }}
+                transition={{ type: "spring", stiffness: 300, damping: 16, delay: 0.15 }}
+                className="absolute left-0 top-1.5 grid size-[15px] place-items-center rounded-full border border-accent bg-bg shadow-[0_0_0_4px_var(--glow)]"
+              >
                 <span className="size-[5px] rounded-full bg-accent" />
-              </span>
+              </motion.span>
 
               <p className="font-mono text-xs uppercase tracking-[0.16em] text-ink-faint">{experience.period}</p>
               <h3 className="mt-3 text-2xl font-medium tracking-tight text-ink md:text-3xl">
@@ -105,6 +122,7 @@ export function Experience() {
                       <Link
                         href={`/projets/${mission.projectSlug}`}
                         tabIndex={dimmed ? -1 : undefined}
+                        data-spotlight
                         className="group flex h-full items-start gap-3 rounded-xl border border-line bg-surface p-3.5 transition-colors hover:border-line-strong hover:bg-surface-strong"
                       >
                         <span
